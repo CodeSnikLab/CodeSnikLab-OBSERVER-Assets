@@ -14,7 +14,7 @@ using UnityEngine.Networking;
 
 namespace Oxide.Plugins
 {
-    [Info("ObserverShop", "Amateur Dynamics", "2.0.2")]
+    [Info("ObserverShop", "Amateur Dynamics", "2.0.3")]
     [Description("OBSERVER shop in one plugin: button next to the backpack, own menu over the inventory, helicopter signals, crafting, tier smoke, jackpot.")]
     public class ObserverShop : RustPlugin
     {
@@ -295,7 +295,7 @@ namespace Oxide.Plugins
                 }
                 catch (Exception e) { PrintWarning("Backpacks.json is unreadable, own layout is used: " + e.Message); }
             }
-            _min = Shift(min, "185 18"); _max = Shift(max, "245 78");
+            _min = "249 18"; _max = "309 78";
             _buttonJson = null;
         }
 
