@@ -14,7 +14,7 @@ using UnityEngine.Networking;
 
 namespace Oxide.Plugins
 {
-    [Info("ObserverShop", "Amateur Dynamics", "2.1.1")]
+    [Info("ObserverShop", "Amateur Dynamics", "2.2.0")]
     [Description("OBSERVER shop in one plugin: button next to the backpack, own menu over the inventory, helicopter signals, crafting, tier smoke, jackpot.")]
     public class ObserverShop : RustPlugin
     {
@@ -476,6 +476,7 @@ namespace Oxide.Plugins
             ui.Add(new CuiElement { Name = BodyName, DestroyUi = BodyName, Parent = MenuName, Components = { new CuiImageComponent { Color = "0 0 0 0" }, new CuiRectTransformComponent { AnchorMin = "0.5 0.5", AnchorMax = "0.5 0.5" } } });
             bool home = m.Page == "home", buy = m.Page == "heli";
             string gold = Economics == null ? "WALLET OFFLINE" : "YOU HAVE " + Gold(Balance(player)) + " GOLD";
+            ui.Add(new CuiElement { Parent = BodyName, Components = { new CuiRawImageComponent { Url = "https://raw.githubusercontent.com/CodeSnikLab/CodeSnikLab-OBSERVER-Assets/main/shop/pie-ring.png" }, Rect(0, 0, 560, 560) } });
             Text(ui, 0, 322, 500, 30, home ? "OBSERVER SHOP" : buy ? "HELICOPTER" : "SPECIAL CRAFTING", 22, "1 1 1 1");
             Text(ui, 0, 298, 500, 20, gold, 13, "1 0.82 0.3 1");
             if (home)
@@ -533,7 +534,7 @@ namespace Oxide.Plugins
             double a = Math.PI * 2 * i / n;
             float x = (float)Math.Round(Math.Sin(a) * Ring), y = (float)Math.Round(Math.Cos(a) * Ring);
             string name = "ObserverShopTile" + i.ToString(Inv);
-            ui.Add(new CuiElement { Name = name, Parent = BodyName, Components = { new CuiRawImageComponent { Color = selected ? "1 0.82 0.3 0.4" : "0.969 0.922 0.882 0.14", Sprite = BackgroundSprite }, Rect(x, y, TileW, TileH) } });
+            ui.Add(new CuiElement { Name = name, Parent = BodyName, Components = { new CuiRawImageComponent { Color = selected ? "1 0.82 0.3 0.25" : "0 0 0 0", Sprite = BackgroundSprite }, Rect(x, y, TileW, TileH) } });
             string dim = command == "" ? "1 1 1 0.4" : "1 1 1 1";
             ui.Add(new CuiElement { Parent = name, Components = { new CuiImageComponent { Color = color, Sprite = icon }, Rect(0, 22, 44, 44) } });
             ui.Add(new CuiElement { Parent = name, Components = { new CuiTextComponent { Text = title, FontSize = 15, Align = TextAnchor.MiddleCenter, Color = dim }, Rect(0, -17, TileW - 6, 22) } });
