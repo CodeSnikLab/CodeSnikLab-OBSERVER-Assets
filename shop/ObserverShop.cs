@@ -14,7 +14,7 @@ using UnityEngine.Networking;
 
 namespace Oxide.Plugins
 {
-    [Info("ObserverShop", "Amateur Dynamics", "2.2.0")]
+    [Info("ObserverShop", "Amateur Dynamics", "2.2.1")]
     [Description("OBSERVER shop in one plugin: button next to the backpack, own menu over the inventory, helicopter signals, crafting, tier smoke, jackpot.")]
     public class ObserverShop : RustPlugin
     {
@@ -411,7 +411,7 @@ namespace Oxide.Plugins
         private class Menu { public string Page; public int Level; public string Note; public float OpenedAt; }
 
         private readonly Dictionary<ulong, Menu> _menus = new Dictionary<ulong, Menu>();
-        private const float Ring = 205f, TileW = 150f, TileH = 112f;
+        private const float Ring = 145f, TileW = 150f, TileH = 112f;
 
         [ConsoleCommand("observershop.open")]
         private void CmdOpen(ConsoleSystem.Arg arg) { BasePlayer p = arg.Player(); if (p != null) Open(p, "button"); }
@@ -476,7 +476,7 @@ namespace Oxide.Plugins
             ui.Add(new CuiElement { Name = BodyName, DestroyUi = BodyName, Parent = MenuName, Components = { new CuiImageComponent { Color = "0 0 0 0" }, new CuiRectTransformComponent { AnchorMin = "0.5 0.5", AnchorMax = "0.5 0.5" } } });
             bool home = m.Page == "home", buy = m.Page == "heli";
             string gold = Economics == null ? "WALLET OFFLINE" : "YOU HAVE " + Gold(Balance(player)) + " GOLD";
-            ui.Add(new CuiElement { Parent = BodyName, Components = { new CuiRawImageComponent { Url = "https://raw.githubusercontent.com/CodeSnikLab/CodeSnikLab-OBSERVER-Assets/main/shop/pie-ring.png" }, Rect(0, 0, 560, 560) } });
+            ui.Add(new CuiElement { Parent = BodyName, Components = { new CuiRawImageComponent { Url = "https://raw.githubusercontent.com/CodeSnikLab/CodeSnikLab-OBSERVER-Assets/main/shop/pie-ring.png" }, Rect(0, 0, 430, 430) } });
             Text(ui, 0, 322, 500, 30, home ? "OBSERVER SHOP" : buy ? "HELICOPTER" : "SPECIAL CRAFTING", 22, "1 1 1 1");
             Text(ui, 0, 298, 500, 20, gold, 13, "1 0.82 0.3 1");
             if (home)
