@@ -14,7 +14,7 @@ using UnityEngine.Networking;
 
 namespace Oxide.Plugins
 {
-    [Info("ObserverShop", "Amateur Dynamics", "2.1.0")]
+    [Info("ObserverShop", "Amateur Dynamics", "2.1.1")]
     [Description("OBSERVER shop in one plugin: button next to the backpack, own menu over the inventory, helicopter signals, crafting, tier smoke, jackpot.")]
     public class ObserverShop : RustPlugin
     {
@@ -411,7 +411,7 @@ namespace Oxide.Plugins
         private class Menu { public string Page; public int Level; public string Note; public float OpenedAt; }
 
         private readonly Dictionary<ulong, Menu> _menus = new Dictionary<ulong, Menu>();
-        private const float Ring = 170f, TileW = 118f, TileH = 118f;
+        private const float Ring = 205f, TileW = 150f, TileH = 112f;
 
         [ConsoleCommand("observershop.open")]
         private void CmdOpen(ConsoleSystem.Arg arg) { BasePlayer p = arg.Player(); if (p != null) Open(p, "button"); }
