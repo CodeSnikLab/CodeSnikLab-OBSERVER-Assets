@@ -14,7 +14,7 @@ using UnityEngine.Networking;
 
 namespace Oxide.Plugins
 {
-    [Info("ObserverShop", "Amateur Dynamics", "2.0.1")]
+    [Info("ObserverShop", "Amateur Dynamics", "2.0.2")]
     [Description("OBSERVER shop in one plugin: button next to the backpack, own menu over the inventory, helicopter signals, crafting, tier smoke, jackpot.")]
     public class ObserverShop : RustPlugin
     {
@@ -736,7 +736,6 @@ namespace Oxide.Plugins
                     if (alive)
                     {
                         // The game's own smoke column, without the supply plane that Explode would call.
-                        signal.SetFlag(BaseEntity.Flags.On, true);
                         signal.SendNetworkUpdateImmediate();
                         timer.Once(Math.Max(5f, _cfg.SmokeSeconds), () => Vanish(signal));
                     }
