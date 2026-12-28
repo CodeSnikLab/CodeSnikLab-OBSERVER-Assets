@@ -14,7 +14,7 @@ using UnityEngine.Networking;
 
 namespace Oxide.Plugins
 {
-    [Info("ObserverShop", "Amateur Dynamics", "2.0.0")]
+    [Info("ObserverShop", "Amateur Dynamics", "2.0.1")]
     [Description("OBSERVER shop in one plugin: button next to the backpack, own menu over the inventory, helicopter signals, crafting, tier smoke, jackpot.")]
     public class ObserverShop : RustPlugin
     {
@@ -216,7 +216,7 @@ namespace Oxide.Plugins
         {
             CommunityEntity community = CommunityEntity.ServerInstance;
             if (!IsPng(bytes) || community == null || community.net == null) return false;
-            _image = FileStorage.server.Store(bytes, FileStorage.Type.png, community.net.ID);
+            _image = FileStorage.server.StoreByCrc(community.net.ID, FileStorage.Type.png, bytes);
             if (_image == 0) return false;
             _imageSource = source;
             _buttonJson = null;
